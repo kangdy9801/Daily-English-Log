@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>메모장 · My English Diary</title><script type="module" src="./nav.js?v=9"></script><link rel="stylesheet" href="./style.css?v=11"><script type="module" src="./notes.js?v=10"></script></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>메모장 · My English Diary</title><script type="module" src="./nav.js?v=9"></script><link rel="stylesheet" href="./style.css?v=13"><script type="module" src="./notes.js?v=12"></script></head>
 <body><main class="paper-page notes-page">
 <header><div><p class="eyebrow">NOTES · 비고</p><h1>메모장</h1><p class="hint">일기와 상관없이 적어 두고 싶은 것들. 다음에 쓸 주제, 헷갈리는 표현, 학원 숙제 같은 것.</p></div></header>
 <p id="status" role="status" aria-live="polite">불러오는 중…</p>
@@ -10,9 +10,25 @@
   <textarea id="newNote" maxlength="5000" rows="3" placeholder="메모를 적고 Ctrl+Enter (맥은 ⌘+Enter)로 바로 추가하세요."></textarea>
   <div class="note-add-bar"><label class="check hint"><input type="checkbox" id="newPinned"> 📌 위에 고정</label><button class="primary" id="addBtn">메모 추가</button></div>
  </form>
- <div class="note-tools"><input id="noteSearch" type="search" placeholder="🔍 메모 검색" aria-label="메모 검색"><button type="button" id="toggleAll" class="ghost-btn">▸ 모두 펼치기</button><span id="noteCount" class="hint"></span></div>
+ <div class="note-tools"><input id="noteSearch" type="search" placeholder="🔍 메모 검색" aria-label="메모 검색"><button type="button" id="toggleAll" class="ghost-btn">▸ 모두 펼치기</button><span id="noteCount" class="hint"></span><button type="button" id="noteDl" class="ghost-btn">⬇ 내려받기</button></div>
  <div class="remarks" role="table" aria-label="메모 목록">
   <div class="remarks-head" role="row"><span role="columnheader">날짜</span><span role="columnheader">제목</span><span role="columnheader" class="sr-only">관리</span></div>
   <div id="noteList"></div>
  </div>
-</section></main></body></html>
+</section>
+<dialog id="noteDialog" class="pick-dialog" aria-labelledby="noteDlTitle">
+ <form method="dialog">
+  <h3 id="noteDlTitle">메모 내려받기</h3>
+  <fieldset id="noteRange" class="pick-range"><legend class="hint">범위</legend>
+   <label><input type="radio" name="range" value="all" checked> 전체 메모 <small id="nrAll"></small></label>
+   <label><input type="radio" name="range" value="search"> 지금 검색 결과만 <small id="nrSearch"></small></label>
+  </fieldset>
+  <p class="hint">파일 형식을 고르세요.</p>
+  <div class="pick-list">
+   <button value="txt"><b>텍스트 (.txt)</b> <span class="hint">메모장·휴대폰에서 바로 열기</span></button>
+   <button value="csv"><b>엑셀 (.csv)</b> <span class="hint">제목·내용·날짜가 칸별로</span></button>
+   <button value="html"><b>인쇄용 페이지 (.html)</b> <span class="hint">열어서 인쇄하면 PDF로 저장</span></button>
+  </div>
+  <div class="pick-foot"><button value="cancel" class="text-btn">취소</button></div>
+ </form>
+</dialog></main></body></html>

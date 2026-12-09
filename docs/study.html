@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>문법·단어 모음 · My English Diary</title><script type="module" src="./nav.js?v=9"></script><link rel="stylesheet" href="./style.css?v=11"><script type="module" src="./study.js?v=7"></script></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>문법·단어 모음 · My English Diary</title><script type="module" src="./nav.js?v=9"></script><link rel="stylesheet" href="./style.css?v=13"><script type="module" src="./study.js?v=10"></script></head>
 <body><main class="paper-page study-page">
 <header><div><p class="eyebrow">STUDY NOTES</p><h1>문법 · 단어 모음</h1><p class="hint">지금까지 교정받은 일기에서 핵심 문법과 단어만 모았어요.</p></div></header>
 <p id="status" role="status" aria-live="polite">불러오는 중…</p>
@@ -8,8 +8,10 @@
  <div class="stats" id="stats"></div>
 
  <div class="study-tabs" role="tablist">
-  <button id="tabGrammar" role="tab" class="study-tab" aria-controls="grammarPanel">핵심 문법 · 표현 <span id="gCount"></span></button>
+  <button id="tabGrammar" role="tab" class="study-tab" aria-controls="grammarPanel"><em class="tab-long">핵심 </em>문법 · 표현 <span id="gCount"></span></button>
+  <button id="tabGDone" role="tab" class="study-tab done-tab" aria-controls="grammarPanel">✓ <em class="tab-short">문법 </em><em class="tab-long">핵심 문법 · 표현 </em>완료 <span id="gdCount"></span></button>
   <button id="tabVocab" role="tab" class="study-tab" aria-controls="vocabPanel">단어 · 표현 <span id="vCount"></span></button>
+  <button id="tabDone" role="tab" class="study-tab done-tab" aria-controls="vocabPanel">✓ <em class="tab-short">단어 </em><em class="tab-long">단어 · 표현 </em>완료 <span id="dCount"></span></button>
  </div>
 
  <div class="filters">
@@ -18,7 +20,6 @@
    <label>기간 <select id="month"><option value="">전체</option></select></label>
    <label>정렬 <select id="sort"><option value="recent">최근 순</option><option value="count">자주 나온 순</option><option value="abc">알파벳 순</option></select></label>
    <label>묶기 <select id="group"><option value="month">월별</option><option value="none">없음</option></select></label>
-   <label>보기 <select id="known"><option value="all">전체</option><option value="todo">외울 것만</option><option value="done">외운 것만</option></select></label>
   </div>
  </div>
 
@@ -28,7 +29,19 @@
  <div class="more-wrap"><button id="more" type="button" hidden></button></div>
 
  <div class="export-box">
-  <p><strong>정리본 내려받기</strong> <span class="hint">지금 선택한 기간·검색·보기 조건이 그대로 적용돼요.</span></p>
+  <p><strong>정리본 내려받기</strong> <span class="hint">누르면 전체 / 외울 것만 / 외운 것만 중에서 고를 수 있어요. 기간·검색 조건은 그대로 적용돼요.</span></p>
   <div class="toolbar"><button id="dlHtml" class="primary">정리본 (HTML)</button><button id="dlCsv">단어장 CSV (엑셀·Anki)</button><button id="print">인쇄 / PDF 저장</button></div>
  </div>
-</section></main></body></html>
+</section>
+<dialog id="scopeDialog" class="pick-dialog" aria-labelledby="scopeTitle">
+ <form method="dialog">
+  <h3 id="scopeTitle">무엇을 내려받을까요?</h3>
+  <p id="scopeHint" class="hint"></p>
+  <div class="pick-list">
+   <button value="all"><b>전체</b><small id="scAll"></small></button>
+   <button value="todo"><b>외울 것만</b> <span class="hint">아직 못 외운 것</span><small id="scTodo"></small></button>
+   <button value="done"><b>외운 것만</b> <span class="hint">✓ 완료한 것</span><small id="scDone"></small></button>
+  </div>
+  <div class="pick-foot"><button value="cancel" class="text-btn">취소</button></div>
+ </form>
+</dialog></main></body></html>

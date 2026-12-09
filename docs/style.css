@@ -178,3 +178,27 @@
 .sg-example .en{font:16px/1.5 Georgia,serif}
 .sg-tag{font-size:11px;font-weight:600;color:#8a6a17;background:#f1e6c8;border-radius:999px;padding:1px 7px}
 .sg-trans{font-size:14px;color:var(--muted)}
+
+/* Study: 단어 · 표현 완료 tab */
+.vocab-table tr.leaving{opacity:0;transition:opacity .2s}
+.study-tab.done-tab{color:#285c43}
+.study-tab em{font-style:normal}
+#vocabPanel.done-list tr.is-known td:not(.c-check){opacity:1}
+@media(max-width:600px){.study-tab{white-space:nowrap;padding:10px 2px;font-size:13.5px}.study-tab .tab-long{display:none}}
+
+/* Download pickers (study + notes) */
+.pick-dialog{border:0;border-radius:10px;padding:22px 22px 14px;width:min(92vw,420px);box-shadow:0 12px 40px #0003;color:var(--ink)}
+.pick-dialog::backdrop{background:#0004}
+.pick-dialog h3{margin:0 0 4px;font-size:17px}.pick-dialog>form>p{margin:0 0 12px}
+.pick-list{display:grid;gap:8px}
+.pick-list button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;text-align:left;padding:11px 14px;border-radius:8px;background:#fbfaf8}
+.pick-list button:hover{border-color:#9bbba7;background:#f1f6f2}
+.pick-list button .hint{grid-column:1;font-size:12px}.pick-list button small{grid-column:2;grid-row:1 / span 2;color:var(--muted);font-size:12px;white-space:nowrap}
+.pick-foot{display:flex;justify-content:flex-end;margin-top:10px}
+.pick-range{border:1px solid var(--line);border-radius:8px;padding:6px 12px 10px;margin:8px 0 12px;display:grid;gap:4px}.pick-range legend{padding:0 4px}.pick-range label{display:flex;align-items:center;gap:8px}.pick-range small{color:var(--muted)}
+.note-tools .ghost-btn{flex:none}
+#grammarPanel.done-list .is-known .g-pattern,#grammarPanel.done-list .is-known .g-meaning{opacity:1}
+.g-item.leaving{opacity:0;transition:opacity .2s}
+.study-tab .tab-short{display:none}
+@media(max-width:600px){.study-tab .tab-short{display:inline}.study-tabs{gap:0}.study-tab{font-size:13px}}
+@media(max-width:600px){.study-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0}.study-tab{padding:9px 4px;font-size:13.5px}}
