@@ -202,3 +202,7 @@
 .study-tab .tab-short{display:none}
 @media(max-width:600px){.study-tab .tab-short{display:inline}.study-tabs{gap:0}.study-tab{font-size:13px}}
 @media(max-width:600px){.study-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0}.study-tab{padding:9px 4px;font-size:13.5px}}
+
+/* Memo-first review */
+.type-badge.memo{background:#efe6fa;color:#6a3fa0}
+.memo-tag{display:inline-block;vertical-align:2px;margin-right:2px;font-size:11px;font-weight:600;color:#6a3fa0;background:#efe6fa;border-radius:999px;padding:1px 8px}
