@@ -14,12 +14,18 @@ export function monthCounts(dates){const c=new Map();for(const d of dates){const
 // ---- Study notes: collect grammar points and vocabulary from all saved diaries ----
 const txt=v=>typeof v==='string'?v.trim():'';
 const keyOf=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+// 일기 하나의 핵심 문법 전체: 전체 핵심 문법(grammarPoints) + 문장별 핵심 문법(review.grammarNotes), 같은 패턴은 한 번만
+export function diaryGrammar(sentences){const out=[],seen=new Set();if(!Array.isArray(sentences))return out;
+ const add=p=>{const pattern=txt(p?.pattern);if(!pattern||!txt(p?.meaning))return;const k=keyOf(pattern);if(seen.has(k))return;seen.add(k);out.push({pattern,meaning:txt(p.meaning),explanation:txt(p.explanation),example:txt(p.example),translation:txt(p.translation),pronunciationKo:txt(p.pronunciationKo)});};
+ (Array.isArray(sentences[0]?.grammarPoints)?sentences[0].grammarPoints:[]).forEach(add);
+ for(const s of sentences)(Array.isArray(s?.review?.grammarNotes)?s.review.grammarNotes:[]).forEach(add);
+ return out;}
 export function collectStudy(rows){
  const grammar=new Map(),vocab=new Map();let diaryCount=0;
  const sorted=[...(rows||[])].filter(r=>r&&r.diary_date).sort((a,b)=>String(a.diary_date).localeCompare(String(b.diary_date)));
  for(const r of sorted){
   const first=Array.isArray(r.sentences)?r.sentences[0]:null;if(!first)continue;
-  const points=Array.isArray(first.grammarPoints)?first.grammarPoints:[],words=Array.isArray(first.vocabulary)?first.vocabulary:[];
+  const points=diaryGrammar(r.sentences),words=Array.isArray(first.vocabulary)?first.vocabulary:[];
   if(points.length||words.length)diaryCount++;
   for(const p of points){const pattern=txt(p?.pattern);if(!pattern)continue;const k=keyOf(pattern);
    const g=grammar.get(k)||{pattern,meaning:'',explanation:'',examples:[],dates:[]};

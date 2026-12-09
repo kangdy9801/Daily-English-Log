@@ -1,6 +1,6 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
 import {SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY} from './config.js';
-import {today, collectStudy, sortStudy, matchesQuery, datesLabel, studyHtml, toCSV, groupByMonth, monthName, studyKey} from './logic.js';
+import {today, collectStudy, sortStudy, matchesQuery, datesLabel, studyHtml, toCSV, groupByMonth, monthName, studyKey} from './logic.js?v=2';
 
 const PAGE = 30;                       // items rendered per "더 보기"
 const $ = id => document.getElementById(id);

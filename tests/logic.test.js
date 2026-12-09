@@ -21,3 +21,10 @@ test('collect study notes dedupes across diaries',()=>{
 test('csv and html escaping',()=>{assert.equal(toCSV([['a,b','x"y']]),'﻿"a,b","x""y"');assert.equal(escapeHtml('<b>&"'),'&lt;b&gt;&amp;&quot;');});
 import {groupByMonth,monthName} from '../docs/logic.js';
 test('group by first-appearance month, newest first',()=>{const g=groupByMonth([{dates:['2026-11-02','2026-12-01']},{dates:['2026-12-03']},{dates:['2026-11-20']}]);assert.deepEqual(g.map(([m,i])=>[m,i.length]),[['2026-12',1],['2026-11',2]]);assert.equal(monthName('2026-12'),'2026년 12월');});
+
+import {diaryGrammar} from '../docs/logic.js';
+test('diary grammar merges whole-diary and per-sentence notes without repeats',()=>{
+ const n=(pattern)=>({pattern,meaning:'뜻',explanation:'설명',example:'ex',translation:'번역'});
+ const sentences=[{grammarPoints:[n('used to + 동사원형')],review:{grammarNotes:[n('Used to  + 동사원형'),n('end up -ing')]}},{review:{grammarNotes:[n('be about to + 동사원형'),{pattern:'',meaning:'x'}]}},{}];
+ assert.deepEqual(diaryGrammar(sentences).map(x=>x.pattern),['used to + 동사원형','end up -ing','be about to + 동사원형']);
+ const s=collectStudy([{diary_date:'2026-12-09',sentences}]);assert.equal(s.grammar.length,3);});

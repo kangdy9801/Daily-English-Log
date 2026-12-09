@@ -1,6 +1,6 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
 import {SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY} from './config.js';
-import {today, toCSV, escapeHtml} from './logic.js';
+import {today, toCSV, escapeHtml} from './logic.js?v=2';
 
 const $ = id => document.getElementById(id);
 const status = (s, bad = false) => { $('status').textContent = s; $('status').classList.toggle('error', bad); };

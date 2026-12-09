@@ -1,6 +1,6 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
 import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from './config.js';
-import {today,validateResult,diff,monthGrid,shiftMonth,monthCounts} from './logic.js';
+import {today,validateResult,diff,monthGrid,shiftMonth,monthCounts,diaryGrammar} from './logic.js?v=2';
 const aliases={status:'statusMsg',date:'diaryDate',save:'saveBtn',reload:'reloadBtn',backup:'backupBtn',logout:'logoutBtn',history:'pastDiaryList',memo:'memoInput',original:'originalInput',correct:'correctBtn',ipa:'showPronounceKo',rate:'speechRate',stop:'stopSpeakBtn',remove:'deleteBtn',results:'annotatedDiary'};
 const $=id=>document.getElementById(id)||document.getElementById(aliases[id]);const status=(s,bad=false)=>{$('status').textContent=s;$('status').classList.toggle('error',bad);};
 const configured=!SUPABASE_URL.includes('YOUR-PROJECT')&&!SUPABASE_PUBLISHABLE_KEY.includes('YOUR-');
@@ -59,8 +59,8 @@ function render(){renderStudy();updateResultCounts();
  sentences.forEach((s,i)=>{const btn=el('button',`▶ ${i+1}번째 문장`,'listen');btn.onclick=()=>speak(s.corrected);btn.title=s.corrected;sentenceControls.append(btn);});target.append(sentenceControls);
  const grammar=externalGrammar||el('section',undefined,'grammar-points');
  if(!externalGrammar){grammar.append(el('h2','표현 / 문법 포인트'));root.append(grammar);}
- const points=sentences[0].grammarPoints;
- if(Array.isArray(points)&&points.length){for(const point of points){const card=el('div',undefined,'grammar-card');card.append(el('h3',point.pattern,'pattern'),el('p',point.meaning,'meaning'),el('p',point.explanation,'explain'),el('p','예문: '+point.example,'example'));if(point.translation)card.append(el('p',point.translation,'translation'));if(point.pronunciationKo&&$('ipa').checked)card.append(el('p',point.pronunciationKo,'pronunciation'));const b=el('button','▶ 예문 듣기','listen');b.onclick=()=>speak(point.example);card.append(b);grammar.append(card);}}
+ const points=diaryGrammar(sentences);
+ if(Array.isArray(points)&&points.length){for(const point of points){const card=el('div',undefined,'grammar-card');card.append(el('h3',point.pattern,'pattern'),el('p',point.meaning,'meaning'),el('p',point.explanation,'explain'),...(point.example?[el('p','예문: '+point.example,'example')]:[]));if(point.translation)card.append(el('p',point.translation,'translation'));if(point.pronunciationKo&&$('ipa').checked)card.append(el('p',point.pronunciationKo,'pronunciation'));if(point.example){const b=el('button','▶ 예문 듣기','listen');b.onclick=()=>speak(point.example);card.append(b);}grammar.append(card);}}
  else {for(const s of sentences){if(s.grammar)grammar.append(el('p',s.grammar,'grammar'));}if(!grammar.textContent.trim())grammar.append(el('p','문법 포인트가 없습니다.'));}
  if($('ipa').checked){const pron=externalPron||el('section',undefined,'pronounce-ko-wrap');if(!externalPron){pron.append(el('h2','한국어 발음 (근사 표기)'));root.append(pron);}pronWrap?.classList.remove('hidden');
   for(const s of sentences){if(s.pronunciationKo)pron.append(el('p',s.corrected),el('p',s.pronunciationKo,'ipa'));}
@@ -72,7 +72,7 @@ function render(){renderStudy();updateResultCounts();
 function showResultTab(n){n=String(n);for(const b of document.querySelectorAll('.result-tab')){const on=b.dataset.tab===n;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById('rpanel'+b.dataset.tab).hidden=!on;}try{localStorage.setItem('resultTab',n);}catch{}}
 for(const b of document.querySelectorAll('.result-tab')){b.onclick=()=>showResultTab(b.dataset.tab);b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const tabs=[...document.querySelectorAll('.result-tab')];const i=(tabs.indexOf(b)+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;tabs[i].focus();showResultTab(tabs[i].dataset.tab);};}
 try{showResultTab(localStorage.getItem('resultTab')||1);}catch{showResultTab(1);}
-function updateResultCounts(){const set=(n,v)=>{const e=document.getElementById('rcount'+n);if(e)e.textContent=v?String(v):'';};const first=sentences[0]||{};set(1,'');set(2,sentences.reduce((a,x)=>a+(x.review?.changes?.length||0),0));set(3,Array.isArray(first.grammarPoints)?first.grammarPoints.length:0);set(4,Array.isArray(first.vocabulary)?first.vocabulary.length:0);}
+function updateResultCounts(){const set=(n,v)=>{const e=document.getElementById('rcount'+n);if(e)e.textContent=v?String(v):'';};const first=sentences[0]||{};set(1,'');set(2,sentences.reduce((a,x)=>a+(x.review?.changes?.length||0),0));set(3,diaryGrammar(sentences).length);set(4,Array.isArray(first.vocabulary)?first.vocabulary.length:0);}
 $('ipa').onchange=render;$('stop').onclick=stop;
 const pronunciationLabel=$('ipa').closest('label');
 if(pronunciationLabel){for(const node of pronunciationLabel.childNodes){if(node.nodeType===3&&node.textContent.includes('IPA'))node.textContent=' 한국어 발음 표시';}}
