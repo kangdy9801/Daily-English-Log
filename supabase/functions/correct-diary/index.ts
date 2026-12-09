@@ -9,7 +9,7 @@ const responseSchema = {
     originalSentences: stringArray,
     correctedSentences: stringArray,
     pronunciationKo: stringArray,
-    reviews: {type:'ARRAY',items:{type:'OBJECT',properties:{translation:textField,changes:{type:'ARRAY',items:{type:'OBJECT',properties:{before:textField,after:textField,reason:textField},required:['before','after','reason']}}},required:['translation','changes']}},
+    reviews: {type:'ARRAY',items:{type:'OBJECT',properties:{translation:textField,changes:{type:'ARRAY',items:{type:'OBJECT',properties:{type:{type:'STRING',enum:['grammar','natural']},before:textField,after:textField,reason:textField},required:['type','before','after','reason']}},alternative:textField},required:['translation','changes']}},
     vocabulary: {type:'ARRAY',items:{type:'OBJECT',properties:{word:textField,pronunciationKo:textField,meaning:textField},required:['word','pronunciationKo','meaning']}},
     grammarPoints: {
       type: 'ARRAY',
@@ -34,8 +34,10 @@ const MAX_GRAMMAR = 5;
 const MAX_VOCAB = 12;
 
 // ① 첨삭 강도: 얼마나 고칠지, 어떤 영어를 목표로 할지
-const STYLE_RULES = `How much to change: this is a learner's diary. Make the edits needed for correct, natural everyday English, but keep the author's own words, sentence structure and simple vocabulary whenever they are already acceptable, instead of rewriting into a different, more advanced style.
-Prefer natural everyday English and distinguish grammar errors from optional stylistic improvements. Do not label acceptable phrasing as wrong. For example, "I almost didn't understand anything" can become "I could barely understand anything"; "fighting" as self-encouragement can become "I'll keep going!".
+const STYLE_RULES = `Goal: the corrected diary should sound like something a native English speaker would naturally write in a casual personal diary, while keeping the author's meaning, facts and order, and an everyday (not advanced or formal) level of vocabulary.
+Do not stop at fixing grammar errors. Also fix phrasing that is grammatically possible but unnatural: sentences that read like a word-for-word translation of Korean, wrong word choice or collocation, unnatural articles (a/the/my), and awkward word order. Restructure a sentence when a native speaker would say it differently, but do not make it longer or fancier than needed.
+Example: "To go the English Class, I made a reservation." -> "I booked an English class." Reasons: a fronted purpose clause ("To go ~,") sounds translated from Korean "~하기 위해"; "reservation" is mainly for restaurants and hotels, while for a class natives say "book" (one session) or "sign up for" (a course); "the" implies a specific class the reader already knows, so "an" (or "my" for a regular class) fits a diary.
+Prefer common, idiomatic everyday expressions over textbook ones. If the author's sentence is already natural, leave it unchanged; do not label acceptable phrasing as wrong.
 Keep names, initials and placeholders such as "X" exactly as written; never replace them with information from the memo.`;
 
 // ② 한국어 메모 활용 방법
@@ -46,6 +48,8 @@ const KOREAN_IN_DIARY_RULES = `Korean inside the diary: the English diary may co
 
 // ④ 첨삭 이유 / 문법 / 단어 설명 방식
 const EXPLANATION_RULES = `Write every reason short and concrete in Korean, the way a tutor explains a correction table (for example "과거 이야기이므로 과거형", "go 뒤에는 보통 to가 필요함").
+For every change set type to "grammar" when the original is grammatically wrong, or "natural" when the original is grammatically possible but a native speaker would say it differently. For "natural" changes, the reason must say why natives prefer the new phrasing (for example "문법적으로는 가능하지만, 수업 한 번을 예약할 땐 원어민은 book을 더 많이 씀").
+For each review, set alternative to one other natural way a native speaker might casually say the corrected sentence (for example "I signed up for an English class."), or an empty string if there is no useful alternative.
 Extract up to ${MAX_GRAMMAR} useful grammar or expression patterns that actually appear in the corrected diary; use fewer if appropriate. For each, give pattern (English structure with Korean placeholders if useful), meaning (Korean), explanation (Korean, practical usage and why), and example (a quotation from the corrected diary). For example, if the diary uses "I'm about to leave", pattern may be "be about to + 동사원형", meaning "막 ~하려는 참이다". Do not introduce unrelated patterns. For grammarPoints add Korean translation and Hangul pronunciationKo of the example.
 Return vocabulary of up to ${MAX_VOCAB} useful words or phrases actually used in the corrected diary, with word, pronunciationKo in Hangul and meaning in Korean. Use dictionary base forms where helpful. Do not repeat items.
 Return pronunciationKo with one Hangul pronunciation approximation per corrected entry, in the same order. Use Korean phonetic spelling, not translation, IPA or romanization. For example: you -> 유; I am about to leave -> 아이 앰 어바웃 투 리브.`;
