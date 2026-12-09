@@ -9,7 +9,7 @@ const responseSchema = {
     originalSentences: stringArray,
     correctedSentences: stringArray,
     pronunciationKo: stringArray,
-    reviews: {type:'ARRAY',items:{type:'OBJECT',properties:{translation:textField,changes:{type:'ARRAY',items:{type:'OBJECT',properties:{type:{type:'STRING',enum:['grammar','natural']},before:textField,after:textField,reason:textField},required:['type','before','after','reason']}},alternative:textField},required:['translation','changes']}},
+    reviews: {type:'ARRAY',items:{type:'OBJECT',properties:{translation:textField,changes:{type:'ARRAY',items:{type:'OBJECT',properties:{type:{type:'STRING',enum:['grammar','natural']},before:textField,after:textField,reason:textField},required:['type','before','after','reason']}},alternative:textField},required:['translation','changes','alternative']}},
     vocabulary: {type:'ARRAY',items:{type:'OBJECT',properties:{word:textField,pronunciationKo:textField,meaning:textField},required:['word','pronunciationKo','meaning']}},
     grammarPoints: {
       type: 'ARRAY',
@@ -49,7 +49,8 @@ const KOREAN_IN_DIARY_RULES = `Korean inside the diary: the English diary may co
 // ④ 첨삭 이유 / 문법 / 단어 설명 방식
 const EXPLANATION_RULES = `Write every reason short and concrete in Korean, the way a tutor explains a correction table (for example "과거 이야기이므로 과거형", "go 뒤에는 보통 to가 필요함").
 For every change set type to "grammar" when the original is grammatically wrong, or "natural" when the original is grammatically possible but a native speaker would say it differently. For "natural" changes, the reason must say why natives prefer the new phrasing (for example "문법적으로는 가능하지만, 수업 한 번을 예약할 땐 원어민은 book을 더 많이 씀").
-For each review, set alternative to one other natural way a native speaker might casually say the corrected sentence (for example "I signed up for an English class."), or an empty string if there is no useful alternative.
+For every review, always set alternative to one other natural way a native speaker might casually say the same thing, worded differently from the corrected sentence (for example corrected "I booked an English class." -> alternative "I signed up for an English class."). Give an alternative even when the sentence needed no correction.
+Even when the diary is already correct, check every sentence for phrasing a native speaker would say differently (word choice, collocation, articles, literal translation from Korean) and add those as "natural" changes; only leave a sentence unchanged when a native speaker would really write it that way.
 Extract up to ${MAX_GRAMMAR} useful grammar or expression patterns that actually appear in the corrected diary; use fewer if appropriate. For each, give pattern (English structure with Korean placeholders if useful), meaning (Korean), explanation (Korean, practical usage and why), and example (a quotation from the corrected diary). For example, if the diary uses "I'm about to leave", pattern may be "be about to + 동사원형", meaning "막 ~하려는 참이다". Do not introduce unrelated patterns. For grammarPoints add Korean translation and Hangul pronunciationKo of the example.
 Return vocabulary of up to ${MAX_VOCAB} useful words or phrases actually used in the corrected diary, with word, pronunciationKo in Hangul and meaning in Korean. Use dictionary base forms where helpful. Do not repeat items.
 Return pronunciationKo with one Hangul pronunciation approximation per corrected entry, in the same order. Use Korean phonetic spelling, not translation, IPA or romanization. For example: you -> 유; I am about to leave -> 아이 앰 어바웃 투 리브.`;

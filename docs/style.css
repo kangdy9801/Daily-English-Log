@@ -150,3 +150,11 @@
  .review .study-table td:nth-child(3){color:#285c43;font-weight:600}
  .review .study-table td:nth-child(4){color:var(--ink);margin-top:4px;padding-top:6px;border-top:1px dashed var(--line)}
 }
+/* Sentence cards: sentences use the full width, table below (overrides the side-by-side layout) */
+@media(min-width:1000px){.review{display:block}.review>.study-table{margin-top:12px}}
+.review .en.old,.review .en.new{max-width:none}
+.review-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:8px 0 4px}
+.review-tools>.listen{margin:0;flex:none}
+.review-tools .alt-line{flex:1 1 360px;margin:0}
+.review-note.ok{color:#285c43;font-weight:600}
+.review[data-unchanged="true"] .en.old{color:var(--muted)}
