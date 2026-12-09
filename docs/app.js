@@ -1,6 +1,6 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
 import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from './config.js';
-import {today,validateResult,diff} from './logic.js';
+import {today,validateResult,diff,monthGrid,shiftMonth,monthCounts} from './logic.js';
 const aliases={status:'statusMsg',date:'diaryDate',save:'saveBtn',reload:'reloadBtn',backup:'backupBtn',logout:'logoutBtn',history:'pastDiaryList',memo:'memoInput',original:'originalInput',correct:'correctBtn',ipa:'showPronounceKo',rate:'speechRate',stop:'stopSpeakBtn',remove:'deleteBtn',results:'annotatedDiary'};
 const $=id=>document.getElementById(id)||document.getElementById(aliases[id]);const status=(s,bad=false)=>{$('status').textContent=s;$('status').classList.toggle('error',bad);};
 const configured=!SUPABASE_URL.includes('YOUR-PROJECT')&&!SUPABASE_PUBLISHABLE_KEY.includes('YOUR-');
@@ -68,9 +68,32 @@ function render(){renderStudy();
 $('ipa').onchange=render;$('stop').onclick=stop;
 const pronunciationLabel=$('ipa').closest('label');
 if(pronunciationLabel){for(const node of pronunciationLabel.childNodes){if(node.nodeType===3&&node.textContent.includes('IPA'))node.textContent=' 한국어 발음 표시';}}
-async function history(){const {data,error}=await db.from('diaries').select('diary_date').eq('user_id',user.id).order('diary_date',{ascending:false}).limit(1000);if(error)throw error;const root=$('history');root.replaceChildren();for(const row of data){const b=el('button',row.diary_date,row.diary_date===date?'active':'');b.onclick=()=>load(row.diary_date);root.append(b);}if(!data.length)root.append(el('small','아직 저장한 일기가 없습니다.'));}
-async function load(next,force=false){if(!user||busy||!next)return;if(dirty&&!force&&!confirm('저장하지 않은 변경 사항을 버리고 이동할까요?')){$('date').value=date;return;}lock(true);try{const {data,error}=await db.from('diaries').select('*').eq('user_id',user.id).eq('diary_date',next).maybeSingle();if(error)throw error;date=next;$('date').value=date;stop();reset();if(data){$('memo').value=data.memo;$('original').value=data.original;sentences=Array.isArray(data.sentences)?data.sentences:[];version=data.updated_at;render();}await history();status(data?'저장된 일기를 불러왔습니다.':'새 일기를 작성하세요.');}catch(e){$('date').value=date;showError(e);}finally{lock(false);}}
-$('date').onchange=()=>load($('date').value);$('reload').onclick=()=>load(date);
+let savedDates=new Set(),viewMonth=today().slice(0,7);
+async function history(){const {data,error}=await db.from('diaries').select('diary_date').eq('user_id',user.id).order('diary_date',{ascending:false}).limit(5000);if(error)throw error;savedDates=new Set(data.map(r=>r.diary_date));renderCalendar();}
+// Month calendar of saved diaries. Clicking any day opens that date (empty days start a new diary).
+function renderCalendar(){
+ const root=$('history');root.replaceChildren();const [y,m]=viewMonth.split('-').map(Number);
+ const btn=(text,cls,fn,label)=>{const b=el('button',text,cls);b.type='button';if(label){b.title=label;b.setAttribute('aria-label',label);}b.onclick=fn;return b;};
+ const count=[...savedDates].filter(d=>d.startsWith(viewMonth+'-')).length;
+ const head=el('div',undefined,'cal-nav');const title=el('div',undefined,'cal-title');title.append(el('strong',`${y}년 ${m}월`),el('span',` · ${count}편`,'hint'));
+ head.append(btn('◀','cal-arrow',()=>{viewMonth=shiftMonth(viewMonth,-1);renderCalendar();},'이전 달'),title,btn('▶','cal-arrow',()=>{viewMonth=shiftMonth(viewMonth,1);renderCalendar();},'다음 달'));
+ const grid=el('div',undefined,'cal-grid');['일','월','화','수','목','금','토'].forEach((w,i)=>grid.append(el('span',w,'cal-wd'+(i===0?' sun':i===6?' sat':''))));
+ const now=today();
+ monthGrid(y,m).forEach((d,i)=>{if(!d)return grid.append(el('span','','cal-blank'));const has=savedDates.has(d);
+  const b=btn(String(Number(d.slice(8))),'cal-day'+(i%7===0?' sun':i%7===6?' sat':''),()=>load(d),`${d} · ${has?'저장된 일기 보기':'새 일기 쓰기'}`);
+  b.classList.toggle('has-entry',has);b.classList.toggle('active',d===date);b.classList.toggle('today',d===now);if(d===date)b.setAttribute('aria-current','date');grid.append(b);});
+ root.append(head,grid);
+ const months=monthCounts(savedDates);
+ if(!months.length){root.append(el('p','아직 저장한 일기가 없습니다. 날짜를 눌러 새 일기를 시작하세요.','hint'));return;}
+ const chips=el('div',undefined,'cal-months');const multiYear=new Set(months.map(([ym])=>ym.slice(0,4))).size>1;
+ for(const [ym,n] of months){const label=(multiYear?ym.slice(0,4)+'년 ':'')+Number(ym.slice(5))+'월';chips.append(btn(`${label} · ${n}편`,'cal-chip'+(ym===viewMonth?' active':''),()=>{viewMonth=ym;renderCalendar();}));}
+ root.append(el('p','● 일기 있음   ◯ 오늘','hint cal-legend'),chips);
+}
+async function load(next,force=false){if(!user||busy||!next)return;if(dirty&&!force&&!confirm('저장하지 않은 변경 사항을 버리고 이동할까요?')){$('date').value=date;return;}lock(true);try{const {data,error}=await db.from('diaries').select('*').eq('user_id',user.id).eq('diary_date',next).maybeSingle();if(error)throw error;date=next;viewMonth=date.slice(0,7);$('date').value=date;stop();reset();if(data){$('memo').value=data.memo;$('original').value=data.original;sentences=Array.isArray(data.sentences)?data.sentences:[];version=data.updated_at;render();}await history();status(data?'저장된 일기를 불러왔습니다.':'새 일기를 작성하세요.');}catch(e){$('date').value=date;showError(e);}finally{lock(false);}}
+$('date').onchange=()=>load($('date').value);
+// Remember the memo option (on by default).
+try{const p=localStorage.getItem('useMemo');if(p!==null)$('useMemo').checked=p==='1';}catch{}
+$('useMemo').onchange=()=>{try{localStorage.setItem('useMemo',$('useMemo').checked?'1':'0');}catch{}};$('reload').onclick=()=>load(date);
 $('save').onclick=async()=>{if(!user||busy)return;lock(true);try{const row={user_id:user.id,diary_date:date,memo:$('memo').value,original:$('original').value,sentences};let q=version?db.from('diaries').update(row).eq('user_id',user.id).eq('diary_date',date).eq('updated_at',version):db.from('diaries').insert(row);const {data,error}=await q.select('updated_at');if(error){if(error.code==='23505')throw Error('다른 기기에 저장된 일기가 있습니다. 다시 불러온 뒤 수정하세요.');throw error;}if(!data.length)throw Error('다른 기기에서 변경되었습니다. 내용을 복사한 뒤 다시 불러오세요.');version=data[0].updated_at;dirty=false;await history();status('클라우드에 저장했습니다.');}catch(e){showError(e);}finally{lock(false);}};
 $('correct').onclick=async()=>{if(!user||busy)return;const original=$('original').value;if(!original.trim())return status('영어 일기를 먼저 작성하세요.',true);const useMemo=$('useMemo').checked;const memo=useMemo?$('memo').value:'';if(!confirm((useMemo?'영어 원문과 한국어 메모를':'영어 원문을')+' 외부 AI로 전송합니다. 민감정보가 없는지 확인하세요. 계속할까요?'))return;lock(true);status('AI 교정 중…');try{const {data,error}=await db.functions.invoke('correct-diary',{body:{original,memo}});if(error){const detail=await error.context?.json?.().catch(()=>null);throw Error('AI 교정 실패: '+(detail?.provider_error||detail?.error||error.message));}sentences=normalizeCorrection(data,original,useMemo);changed();render();status('교정 완료. 일기 저장을 눌러 다른 기기에서도 확인하세요.');}catch(e){showError(e);}finally{lock(false);}};
 $('remove').onclick=async()=>{if(!user||busy||!version||!confirm(`${date} 일기를 삭제할까요?`))return;lock(true);try{const {data,error}=await db.from('diaries').delete().eq('user_id',user.id).eq('diary_date',date).eq('updated_at',version).select('diary_date');if(error)throw error;if(!data.length)throw Error('다른 기기에서 변경된 일기입니다. 다시 불러오세요.');reset();await history();status('삭제했습니다.');}catch(e){showError(e);}finally{lock(false);}};
