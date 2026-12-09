@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>메모장 · My English Diary</title><script type="module" src="./nav.js?v=9"></script><link rel="stylesheet" href="./style.css?v=9"><script type="module" src="./notes.js?v=9"></script></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>메모장 · My English Diary</title><script type="module" src="./nav.js?v=9"></script><link rel="stylesheet" href="./style.css?v=11"><script type="module" src="./notes.js?v=10"></script></head>
 <body><main class="paper-page notes-page">
 <header><div><p class="eyebrow">NOTES · 비고</p><h1>메모장</h1><p class="hint">일기와 상관없이 적어 두고 싶은 것들. 다음에 쓸 주제, 헷갈리는 표현, 학원 숙제 같은 것.</p></div></header>
 <p id="status" role="status" aria-live="polite">불러오는 중…</p>
 <section id="login" hidden><p>먼저 <a href="./index.html">일기장</a>에서 로그인하세요.</p></section>
 <section id="app" hidden>
  <form id="addForm" class="note-add">
+  <input id="newTitle" type="text" maxlength="100" placeholder="제목 (비워 두면 첫 줄이 제목이 돼요)" aria-label="메모 제목">
   <textarea id="newNote" maxlength="5000" rows="3" placeholder="메모를 적고 Ctrl+Enter (맥은 ⌘+Enter)로 바로 추가하세요."></textarea>
   <div class="note-add-bar"><label class="check hint"><input type="checkbox" id="newPinned"> 📌 위에 고정</label><button class="primary" id="addBtn">메모 추가</button></div>
  </form>
- <div class="note-tools"><input id="noteSearch" type="search" placeholder="🔍 메모 검색" aria-label="메모 검색"><span id="noteCount" class="hint"></span></div>
+ <div class="note-tools"><input id="noteSearch" type="search" placeholder="🔍 메모 검색" aria-label="메모 검색"><button type="button" id="toggleAll" class="ghost-btn">▸ 모두 펼치기</button><span id="noteCount" class="hint"></span></div>
  <div class="remarks" role="table" aria-label="메모 목록">
-  <div class="remarks-head" role="row"><span role="columnheader">날짜</span><span role="columnheader">비고</span><span role="columnheader" class="sr-only">관리</span></div>
+  <div class="remarks-head" role="row"><span role="columnheader">날짜</span><span role="columnheader">제목</span><span role="columnheader" class="sr-only">관리</span></div>
   <div id="noteList"></div>
  </div>
 </section></main></body></html>

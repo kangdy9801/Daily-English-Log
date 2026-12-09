@@ -85,6 +85,13 @@
 .remark-actions{display:flex;gap:2px;opacity:.35;transition:opacity .15s}.remark:hover .remark-actions,.remark:focus-within .remark-actions{opacity:1}
 .icon-btn{border:0;background:none;padding:4px 7px;font-size:14px;line-height:1;border-radius:4px}.icon-btn:hover{background:#f0eee9}.icon-btn.dim{filter:grayscale(1);opacity:.5}.icon-btn.danger-text{color:var(--red)}
 .remark.pinned .remark-actions .on{filter:none}
+.note-add #newTitle{display:block;width:100%;border:0;border-bottom:1px solid #efe9d8;border-radius:6px 6px 0 0;background:transparent;padding:10px 14px;font-weight:600;font-size:15px}.note-add #newTitle:focus-visible{outline:none}
+.remark-title{display:flex;align-items:baseline;gap:8px;width:100%;border:0;background:none;padding:0;text-align:left;font-weight:600;line-height:1.7}.remark-title:hover .ttl{text-decoration:underline;text-underline-offset:3px}
+.remark-title .arrow{display:inline-block;flex:none;width:1em;color:var(--muted);font-size:12px;transition:transform .15s}.remark.open .remark-title .arrow{transform:rotate(90deg)}
+.remark-title .ttl{overflow-wrap:anywhere}.remark-title .untitled{font-weight:400;color:var(--muted)}
+.remark-text{margin:6px 0 2px 1.6em!important;padding-left:10px;border-left:2px solid var(--line)}
+.remark-body .edit-title{display:block;width:100%;margin-bottom:6px;font-weight:600}
+.ghost-btn{border:1px solid var(--line);background:none;font-size:13px;padding:6px 10px;white-space:nowrap}
 @media(max-width:600px){.remarks-head{display:none}.remark{grid-template-columns:1fr auto;gap:4px 10px}.remark-date{grid-column:1;flex-direction:row;gap:8px;font-size:12px}.remark-body{grid-column:1 / -1;grid-row:2}.remark-actions{grid-column:2;grid-row:1;opacity:1}}
 @media (hover:none){.remark-actions{opacity:1}}
 

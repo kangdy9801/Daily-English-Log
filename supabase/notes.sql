@@ -5,6 +5,7 @@ begin;
 create table public.notes (
  id uuid primary key default gen_random_uuid(),
  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+ title text not null default '' check (length(title) <= 100),
  body text not null check (length(trim(body)) between 1 and 5000),
  pinned boolean not null default false,
  created_at timestamptz not null default clock_timestamp(),
