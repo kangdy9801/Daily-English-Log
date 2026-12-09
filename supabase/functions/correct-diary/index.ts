@@ -9,7 +9,7 @@ const responseSchema = {
     originalSentences: stringArray,
     correctedSentences: stringArray,
     pronunciationKo: stringArray,
-    reviews: {type:'ARRAY',items:{type:'OBJECT',properties:{translation:textField,changes:{type:'ARRAY',items:{type:'OBJECT',properties:{type:{type:'STRING',enum:['grammar','natural']},before:textField,after:textField,reason:textField},required:['type','before','after','reason']}},alternative:textField},required:['translation','changes','alternative']}},
+    reviews: {type:'ARRAY',items:{type:'OBJECT',properties:{translation:textField,changes:{type:'ARRAY',items:{type:'OBJECT',properties:{type:{type:'STRING',enum:['grammar','natural']},before:textField,after:textField,reason:textField},required:['type','before','after','reason']}},alternative:textField,grammarNotes:{type:'ARRAY',items:{type:'OBJECT',properties:{pattern:textField,meaning:textField,explanation:textField,example:textField,translation:textField},required:['pattern','meaning','explanation','example','translation']}}},required:['translation','changes','alternative','grammarNotes']}},
     vocabulary: {type:'ARRAY',items:{type:'OBJECT',properties:{word:textField,pronunciationKo:textField,meaning:textField},required:['word','pronunciationKo','meaning']}},
     grammarPoints: {
       type: 'ARRAY',
@@ -32,6 +32,8 @@ const responseSchema = {
 // 문법 포인트 / 단어를 최대 몇 개까지 뽑을지
 const MAX_GRAMMAR = 5;
 const MAX_VOCAB = 12;
+// 문장별 첨삭 카드마다 붙는 핵심 문법 최대 개수
+const MAX_SENTENCE_GRAMMAR = 2;
 
 // ① 첨삭 강도: 얼마나 고칠지, 어떤 영어를 목표로 할지
 const STYLE_RULES = `Goal: for every sentence, write what a native English speaker would naturally write in a casual personal diary to say what the author meant, using everyday (not advanced or formal) vocabulary and keeping the author's facts and order.
@@ -59,6 +61,7 @@ const EXPLANATION_RULES = `Write every reason short and concrete in Korean, the 
 For every change set type to "grammar" when the original is grammatically wrong, or "natural" when the original is grammatically possible but a native speaker would say it differently. For "natural" changes, the reason must say why natives prefer the new phrasing (for example "문법적으로는 가능하지만, 수업 한 번을 예약할 땐 원어민은 book을 더 많이 씀").
 For every review, always set alternative to one other natural way a native speaker might casually say the same thing, worded differently from the corrected sentence (for example corrected "I booked an English class." -> alternative "I signed up for an English class."). Give an alternative even when the sentence needed no correction.
 Even when the diary is already correct, check every sentence for phrasing a native speaker would say differently (word choice, collocation, articles, literal translation from Korean) and add those as "natural" changes; only leave a sentence unchanged when a native speaker would really write it that way.
+For every review, also return grammarNotes: the key grammar or expression patterns (up to ${MAX_SENTENCE_GRAMMAR}) that the learner must understand to follow this sentence's corrections, taken from the corrected sentence. For example, if "who was my student" became "who used to be my student", give pattern "used to + 동사원형", meaning "예전에는 ~하곤 했다 / (과거에) ~였다", explanation "현재는 그렇지 않고 과거에 그러했음을 나타낼 때 씁니다.", example as the full corrected sentence quoted exactly, and translation as a natural Korean translation of that example. Write pattern as the English structure with Korean placeholders (동사원형, 명사, ~ing 등), meaning as a short Korean gloss (use " / " between senses), and explanation as one or two short practical Korean sentences about when to use it. Prefer the pattern behind the most important change; skip trivial fixes such as spelling, capitalization or punctuation. Use an empty array when the sentence has no change worth a grammar note.
 Extract up to ${MAX_GRAMMAR} useful grammar or expression patterns that actually appear in the corrected diary; use fewer if appropriate. For each, give pattern (English structure with Korean placeholders if useful), meaning (Korean), explanation (Korean, practical usage and why), and example (a quotation from the corrected diary). For example, if the diary uses "I'm about to leave", pattern may be "be about to + 동사원형", meaning "막 ~하려는 참이다". Do not introduce unrelated patterns. For grammarPoints add Korean translation and Hangul pronunciationKo of the example.
 Return vocabulary of up to ${MAX_VOCAB} useful words or phrases actually used in the corrected diary, with word, pronunciationKo in Hangul and meaning in Korean. Use dictionary base forms where helpful. Do not repeat items.
 Return pronunciationKo with one Hangul pronunciation approximation per corrected entry, in the same order. Use Korean phonetic spelling, not translation, IPA or romanization. For example: you -> 유; I am about to leave -> 아이 앰 어바웃 투 리브.`;
@@ -89,7 +92,7 @@ function validate(out: any, original: string) {
     [...o, ...c, ...k].every(isText) && k.every(s => /[\uac00-\ud7a3]/.test(s)) &&
     normalize(o.join(' ')) === normalize(original) &&
     normalize(c.join(' ')) === normalize(out.correctedDiary) &&
-    Array.isArray(out.reviews) && out.reviews.length === c.length && out.reviews.every((r:any)=>r && isText(r.translation) && Array.isArray(r.changes) && r.changes.length<=30 && r.changes.every((x:any)=>x && ['before','after','reason'].every(f=>isText(x[f]))) ) && Array.isArray(out.vocabulary) && out.vocabulary.length<=MAX_VOCAB && out.vocabulary.every((w:any)=>w && ['word','pronunciationKo','meaning'].every(f=>isText(w[f]))) && Array.isArray(g) && g.length <= MAX_GRAMMAR && g.every(p => p &&
+    Array.isArray(out.reviews) && out.reviews.length === c.length && out.reviews.every((r:any)=>r && isText(r.translation) && Array.isArray(r.changes) && r.changes.length<=30 && r.changes.every((x:any)=>x && ['before','after','reason'].every(f=>isText(x[f]))) && (r.grammarNotes===undefined || (Array.isArray(r.grammarNotes) && r.grammarNotes.length<=5)) ) && Array.isArray(out.vocabulary) && out.vocabulary.length<=MAX_VOCAB && out.vocabulary.every((w:any)=>w && ['word','pronunciationKo','meaning'].every(f=>isText(w[f]))) && Array.isArray(g) && g.length <= MAX_GRAMMAR && g.every(p => p &&
       ['pattern', 'meaning', 'explanation', 'example'].every(f => isText(p[f])));
 }
 
@@ -153,6 +156,12 @@ Deno.serve(async (req) => {
     if (!validate(out, original)) {
       console.error('INVALID_AI_RESULT');
       return reply({ error: 'Invalid AI result' }, 502);
+    }
+    // 문장별 핵심 문법: 형식이 깨진 항목은 버리고 최대 개수만 남김 (교정 전체를 실패시키지 않음)
+    for (const r of out.reviews) {
+      r.grammarNotes = Array.isArray(r.grammarNotes)
+        ? r.grammarNotes.filter((n: any) => n && isText(n.pattern) && isText(n.meaning)).slice(0, MAX_SENTENCE_GRAMMAR)
+        : [];
     }
     return reply(out);
   } catch (err) {
