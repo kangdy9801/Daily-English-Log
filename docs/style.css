@@ -38,3 +38,71 @@
 @media print{.nav-link,.header-links{display:none!important}.study-page .grammar-card,.study-page tr{break-inside:avoid}}
 
 #history .cal-day.active:not(.has-entry){background:#f6e9e8}
+
+/* ===== Left index tabs (nav.js) ===== */
+.layout{display:flex;justify-content:center;align-items:flex-start}
+.layout>.paper-page{position:relative;z-index:2;margin:32px 0;border-top:4px solid var(--page-accent,#343c36)}
+.side-tabs{position:sticky;top:80px;flex:none;width:214px;margin:80px -26px 0 0;display:flex;flex-direction:column;gap:14px;z-index:1}
+.side-tab{--tab:#999;position:relative;display:flex;align-items:center;gap:10px;height:66px;padding:0 30px 0 26px;background:#fff;border-radius:12px;color:var(--ink);text-decoration:none;box-shadow:0 3px 12px #0000001a;transform:translateX(-10px);transition:transform .18s,box-shadow .18s}
+.side-tab:hover{transform:translateX(-2px);box-shadow:0 5px 16px #00000024}
+.side-tab.active{z-index:3;transform:translateX(18px);box-shadow:0 6px 20px #0000002e}
+.tab-cap{position:absolute;left:0;top:0;bottom:0;width:14px;border-radius:12px 0 0 12px;background:var(--tab)}
+.tab-no{display:flex;flex-direction:column;align-items:center;line-height:1;width:34px;flex:none}.tab-no b{font:600 21px/1 Georgia,serif;color:#5a5852}.tab-no small{font-size:8px;letter-spacing:.14em;color:var(--muted);margin-top:4px}
+.side-tab.active .tab-no b{color:var(--tab)}
+.tab-icon{flex:none;width:22px;height:22px;fill:none;stroke:#6b6861;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;padding-left:10px;border-left:1px solid var(--line);box-sizing:content-box}
+.side-tab.active .tab-icon{stroke:var(--tab)}
+.tab-text{display:flex;flex-direction:column;min-width:0;line-height:1.25}.tab-text b{font-size:14px;white-space:nowrap}.tab-text small{font-size:11px;color:var(--muted)}
+.side-tab:focus-visible{outline:2px solid var(--tab);outline-offset:2px}
+@media(max-width:1120px){
+ .layout{display:block}
+ .side-tabs{position:sticky;top:0;width:min(100% - 40px,840px);margin:20px auto 0;flex-direction:row;gap:6px;z-index:5;background:var(--bg);padding-top:6px}
+ .side-tab{flex:1;height:54px;padding:6px 10px 0;gap:8px;justify-content:center;border-radius:10px 10px 0 0;box-shadow:0 -1px 6px #00000012;transform:translateY(6px)}
+ .side-tab:hover{transform:translateY(2px)}.side-tab.active{transform:none;box-shadow:0 -2px 10px #0000001f}
+ .tab-cap{left:0;right:0;bottom:auto;width:auto;height:6px;border-radius:10px 10px 0 0}
+ .tab-icon,.tab-text small{display:none}.tab-no small{display:none}.tab-no{width:auto}.tab-no b{font-size:17px}
+ .layout>.paper-page{margin:0 auto 32px}
+}
+@media(max-width:600px){.side-tabs{width:100%;margin:0;padding:6px 8px 0}.side-tab{padding:4px 6px 0;gap:6px}.tab-text b{font-size:13px}.tab-no b{font-size:15px}.layout>.paper-page{margin:0}}
+@media print{.side-tabs{display:none!important}.layout>.paper-page{border-top:0}}
+
+/* ===== Notes (메모장 · 비고) ===== */
+#status:empty{min-height:0;margin:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.note-add{margin:22px 0 10px;border:1px solid var(--line);border-radius:6px;background:#fffdf6}
+.note-add textarea{display:block;width:100%;border:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#efe9d8 31px,#efe9d8 32px);padding:6px 14px 0;line-height:32px;font-size:15px;resize:vertical;min-height:100px}
+.note-add textarea:focus-visible{outline:none}.note-add:focus-within{border-color:#c9c1a8}
+.note-add-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
+.note-tools{display:flex;align-items:center;gap:10px;margin:18px 0 6px}.note-tools input{flex:1;min-width:0}
+.remarks{border-top:2px solid var(--ink)}
+.remarks-head,.remark{display:grid;grid-template-columns:104px 1fr auto;gap:14px;align-items:start}
+.remarks-head{font-size:12px;font-weight:600;color:var(--muted);padding:8px 4px;border-bottom:1px solid var(--ink)}
+.remark{padding:12px 4px;border-bottom:1px solid var(--line)}
+.remark.pinned{background:#fffbea}
+.remark-date{font-size:13px;color:var(--muted);display:flex;flex-direction:column;padding-top:2px}.remark-date small{font-size:11px}
+.remark-body p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.remark-body textarea{width:100%;font-size:15px;line-height:1.7;padding:8px;border:1px solid #d7d4cd;border-radius:4px;resize:vertical}
+.edit-bar{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
+.remark-actions{display:flex;gap:2px;opacity:.35;transition:opacity .15s}.remark:hover .remark-actions,.remark:focus-within .remark-actions{opacity:1}
+.icon-btn{border:0;background:none;padding:4px 7px;font-size:14px;line-height:1;border-radius:4px}.icon-btn:hover{background:#f0eee9}.icon-btn.dim{filter:grayscale(1);opacity:.5}.icon-btn.danger-text{color:var(--red)}
+.remark.pinned .remark-actions .on{filter:none}
+@media(max-width:600px){.remarks-head{display:none}.remark{grid-template-columns:1fr auto;gap:4px 10px}.remark-date{grid-column:1;flex-direction:row;gap:8px;font-size:12px}.remark-body{grid-column:1 / -1;grid-row:2}.remark-actions{grid-column:2;grid-row:1;opacity:1}}
+@media (hover:none){.remark-actions{opacity:1}}
+
+/* ===== Wide paper (2026-12) ===== */
+.paper-page{width:min(100% - 40px,1240px);min-height:0;padding:48px 56px 56px}
+@media(min-width:1121px){.layout>.paper-page{width:min(100vw - 250px,1240px)}}
+/* Diary: calendar beside the writing area, results in two columns */
+.diary-top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
+.diary-side{position:sticky;top:24px;border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fbfaf8}
+.diary-side .history-panel{border:0;padding:0;margin:0}.diary-side #history.calendar{max-width:none}
+.diary-side .cal-title{font-size:16px}.diary-side .cal-day{font-size:13px}
+.diary-write .editors textarea{min-height:320px}
+.result-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.result-pair>.result-section{min-width:0}
+@media(max-width:1000px){.diary-top{grid-template-columns:1fr;gap:0}.diary-side{position:static;order:-1;margin-bottom:22px}.diary-side #history.calendar{max-width:380px}}
+@media(max-width:820px){.result-pair{grid-template-columns:1fr}}
+@media(max-width:600px){.paper-page,.layout>.paper-page{width:100%;padding:26px 20px}.diary-side{border:0;padding:0;background:none}}
+@media print{.diary-top{grid-template-columns:1fr}.diary-side{display:none}.result-pair{grid-template-columns:1fr}}
+@media(min-width:1000px){#sentenceReview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}#sentenceReview>.hint{grid-column:1 / -1}#sentenceReview .study-table{font-size:13px}}
+@media print{#sentenceReview{display:block}}
+#logout{white-space:nowrap}

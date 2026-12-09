@@ -92,6 +92,8 @@ git push -u origin main
 docs/                GitHub Pages 공개 배포 파일
   index.html         로그인 및 일기 화면 (지난 일기 월별 달력)
   study.html/js      문법·단어 모음 페이지 (HTML/CSV 다운로드, 인쇄)
+  notes.html/js      메모장(비고)
+  nav.js             왼쪽 색깔 탭
   style.css          반응형 스타일
   config.js          공개 URL/키 설정
   app.js             인증/저장/교정/음성/UI
@@ -99,6 +101,7 @@ docs/                GitHub Pages 공개 배포 파일
   .nojekyll          정적 파일 배포
 supabase/
   schema.sql         DB/RLS/동시 수정 제어
+  notes.sql          메모장 테이블 (추가 실행)
   config.toml        함수 설정
   functions/correct-diary/index.ts  인증된 AI 중계
  tests/              단위 테스트
@@ -131,3 +134,28 @@ supabase/
 - **30개씩 표시**: 아래 "더 보기"로 이어서 봅니다. 검색·기간·정렬·보기 조건을 바꾸면 처음부터 다시 표시합니다.
 - **외웠어요 체크**: 외운 문법·단어를 표시하고 "외울 것만 / 외운 것만"으로 거를 수 있습니다. 체크 기록은 이 브라우저에만 저장되므로, 기기마다 따로 표시됩니다.
 - **내려받기**: 정리본 HTML은 월별 목차로 구성되며, 현재 조건(기간·검색·보기)이 그대로 적용됩니다. 인쇄 버튼은 현재 탭 전체를 펼쳐 인쇄합니다.
+
+## 왼쪽 탭 · 메모장 (2026-12 추가)
+- 모든 페이지 왼쪽에 색깔 탭(01 일기장 · 02 문법·단어 · 03 메모장)이 붙습니다. 화면이 좁으면 위쪽 탭으로 바뀝니다. 탭 목록과 색은 `docs/nav.js`의 `TABS`에서 바꿉니다.
+- **메모장(notes.html)**: 일기와 별개로 적어 두는 비고 메모입니다. 고정(📌)·수정·삭제·검색이 가능하고 클라우드에 저장되어 다른 기기에서도 보입니다.
+  - **처음 한 번** Supabase SQL Editor에서 `supabase/notes.sql`을 실행하세요. UUID 두 곳이 schema.sql의 본인 UID와 같은지 확인합니다.
+  - 메모는 "전체 JSON 백업"에는 포함되지 않습니다.
+
+## 첨삭 스타일을 바꾸고 싶을 때
+| 바꾸고 싶은 것 | 고칠 파일 / 위치 | 재배포 |
+|---|---|---|
+| 얼마나 고칠지, 어떤 영어로 고칠지 (예: 더 원어민답게 / 최소한만) | `supabase/functions/correct-diary/index.ts` → `STYLE_RULES` | 함수 재배포 |
+| 한국어 메모를 얼마나 반영할지 | 같은 파일 → `MEMO_RULES` | 함수 재배포 |
+| 일기 속 한국어 처리 방식 | 같은 파일 → `KOREAN_IN_DIARY_RULES` | 함수 재배포 |
+| 첨삭 이유·문법 설명·단어 설명 말투와 방식 | 같은 파일 → `EXPLANATION_RULES` | 함수 재배포 |
+| 문법 포인트·단어 최대 개수 | 같은 파일 → `MAX_GRAMMAR`, `MAX_VOCAB` | 함수 재배포 |
+| 사용하는 AI 모델 | Supabase Secrets → `GEMINI_MODEL` | 재배포 불필요 |
+| 결과 화면 제목·배치 | `docs/index.html`(섹션 제목), `docs/app.js`의 `render()`·`renderStudy()` | GitHub 업로드 |
+
+- 규칙은 영어로 되어 있지만 한국어로 한 줄 추가해도 됩니다. 예: `STYLE_RULES` 끝에 `` 비즈니스 이메일처럼 정중한 표현은 피하고 친구에게 말하듯 자연스럽게 고쳐 주세요. `` 추가.
+- `FORMAT_RULES`와 `responseSchema`, `validate()`는 앱이 결과를 읽는 형식이라 바꾸면 "Invalid AI result" 오류가 날 수 있습니다. 새 항목(예: 예문 추가)을 받고 싶다면 이 셋과 `docs/app.js` 화면 코드를 함께 바꿔야 합니다.
+- 함수 코드를 바꾼 뒤에는 Supabase Dashboard → Edge Functions → correct-diary 편집기에 전체를 붙여넣고 Deploy 하거나 `npx supabase functions deploy correct-diary`를 실행하세요. 이미 저장된 일기는 다시 "AI 영어 교정"을 눌러야 새 스타일이 적용됩니다.
+
+## 넓은 화면 레이아웃 (2026-12)
+- 종이 폭을 최대 1240px로 넓혔습니다. 일기장 페이지는 달력이 쓰기 칸 오른쪽에 붙고, 결과는 두 칸씩 나란히 보입니다(전체 첨삭 | 교정된 일기, 문장별 첨삭 카드 2열, 핵심 문법 | 단어).
+- 폭을 바꾸려면 `docs/style.css` 맨 아래 "Wide paper" 구역의 `1240px` 숫자를, 달력 칸 폭은 `.diary-top`의 `300px`를 고칩니다.
