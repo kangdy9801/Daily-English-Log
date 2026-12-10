@@ -53,9 +53,9 @@ Work in this order:
    - Idioms, sayings and rhetorical lines: when the author tries a saying ("The deep trust, the greater the betrayal") or a rhetorical question ("Can I didn't change him..."), keep it as a saying or question in the natural native form ("The more you trust someone, the more it hurts when they betray you." / "Was there really nothing I could do to change him?").
    - Relationship and register: words that fit the relationship (my former student, my ex, my coworker) and a casual diary tone, not textbook or formal English.
    - Meaning traps where a natural-looking phrase says the opposite or something else ("It's been a while since I talked to ~" means you have NOT talked recently; to say you finally talked after a gap, use "since I last talked to ~, so I called" or "for the first time in a while").
-5. Meaning check: translate your corrected English back into Korean and compare it with the entry's flow (the translation, see MEMO_RULES). It must not add, drop or change anything: no feelings, reasons, certainty or events that are in neither the memo nor the author's English. A nuance the author wrote in English that fits the memo and does not contradict it (for example "running out of time" for "갈 시간이 되어") is the author's own intent: keep it in natural form instead of deleting it. If the corrected English goes beyond both, rewrite it.
+5. Meaning check: translate your corrected English back into Korean and compare it with the memo sentence. It must say the same events in the same order with the same cause/time links as the memo, and must not add, drop or change anything: no extra urgency or time pressure, contrast, feelings, reasons, certainty or events. If the author's English carries a nuance the memo does not have (for example "running out of time" = 늦을 것 같다, when the memo only says "갈 시간이 되어" = 갈 시간이 됐다), it is a translation mistake: follow the memo, drop that nuance, and record it as a "memo" change.
 Keep it as short and simple as a native would; do not make it longer or fancier than the memo. If the author's English already says the memo sentence naturally, leave it unchanged.
-Example (memo "영어학원에 갈 시간이 되어 준비하고 있었는데.. 전 남친이 영어학원을 가는 것 처럼 보였다.", English "While preparing I'm running out of time to go the class. However, I saw that X look like to go the class."): this is ONE memo sentence, so it is one entry. Flow (translation): "나는 영어학원에 갈 시간이 되어 준비를 하고 있었는데, 그때 전 남친이 영어학원에 가는 것처럼 보였다." Good corrected English: "While I was getting ready, I was running out of time to make it to class, and then I noticed X looked like he was heading to class too." Bad: splitting it into two entries, keeping "However" (the memo's "~는데" only sets the scene, it is not a contrast), or turning "~처럼 보였다" into a fact ("X went to the academy").`;
+Example (memo "영어학원에 갈 시간이 되어 준비하고 있었는데.. 전 남친이 영어학원을 가는 것 처럼 보였다.", English "While preparing I'm running out of time to go the class. However, I saw that X look like to go the class."): the memo is clear, so it decides the flow: (1) it became time to go to the academy, (2) so I was getting ready, (3) while I was getting ready, X looked like he was going there. ONE memo sentence, so ONE entry. Good: "It was time to go to my English academy, so I was getting ready when I noticed X seemed to be heading there too." Bad: "I was running out of time" or "시간이 다 됐다" (the memo says it was time to go, not that time was running out; record "running out of time" -> "It was time to go" as a "memo" change with a reason like "running out of time은 시간이 모자라 늦을 것 같을 때 쓰는 표현. 메모처럼 '갈 시간이 됐다'는 It was time to ~로 씀"), keeping "However" ("~는데" only sets the scene), splitting it into two entries, or turning "~처럼 보였다" into a fact.`;
 
 // ⓪ 이름 · 숫자 · 고유명사 (오류로 잡지 않음)
 const NAMES_AND_NUMBERS_RULES = `Names, numbers and proper nouns are never errors:
@@ -65,14 +65,14 @@ const NAMES_AND_NUMBERS_RULES = `Names, numbers and proper nouns are never error
 
 // ② 한국어 메모 활용 방법
 const MEMO_RULES = `Memo rules:
-- The memo is the main reference for meaning, but read the memo and the English diary side by side for every entry before correcting. First understand the nuance and the flow of what the author meant (what happened, in what order, how the parts connect), then correct.
-- When a memo sentence is awkward, unclear, fragmentary, run-on, has typos or odd connectives (for example "..", a missing subject, a sentence that changes direction halfway), do not guess from the memo alone: use the matching part of the English diary to see what the author meant, combine the two, and follow that combined meaning. Do not mark the English as wrong for meaning when it is the clearer of the two.
-- Write that combined meaning as the entry's translation (the "flow"): one smooth, natural Korean sentence that says what the author meant, in the memo's order, keeping the memo's own words where they are already natural and filling in only what the English makes clear (such as the subject or how two parts connect). Never add anything that is in neither the memo nor the English.
-- Wherever the English says something that contradicts the memo, follow the memo, even when the English is grammatical. Record each such fix in changes with type "memo" and a Korean reason naming both meanings (for example "메모는 '~처럼 보였다'(추측)인데 원문은 '갔다'(사실)라서 메모 뜻대로 바꿈"). An English nuance that only adds detail the memo leaves vague, without contradicting it, is not a contradiction: keep it.
+- The Korean memo is the standard for meaning and flow. Read the English diary next to it only to find which English matches which memo sentence and to see how the author tried to say it. Work out the flow from the memo first: which events happen, in what order, and how they connect (cause, time, contrast, guess).
+- Use the English diary to interpret the meaning ONLY when the memo sentence itself is genuinely unclear: a typo, a missing subject or object, a word that could mean two things, or a sentence that breaks off. Then pick the reading the English supports, but never let the English change what the memo clearly says. A memo that is only casual or loosely punctuated ("..", long sentence, spoken style) is not unclear: follow it as written.
+- For each entry with a memo, translation is the memo sentence itself (the same text as memoText). Do not write a separate reinterpreted Korean sentence.
+- Wherever the English says something different from the memo, or adds a nuance the memo does not have (urgency, contrast, certainty, extra feeling or reason), follow the memo, even when the English is grammatical. Record each such fix in changes with type "memo" and a Korean reason naming both meanings (for example "메모는 '~처럼 보였다'(추측)인데 원문은 '갔다'(사실)라서 메모 뜻대로 바꿈", "메모는 '갈 시간이 되어'(갈 때가 됨)인데 running out of time은 '시간이 부족하다'라서 메모 뜻대로 바꿈"). Every "memo" reason must teach the expression: say in Korean what situation or meaning the author's English expression is actually used for, then which expression fits what the memo says (pattern: "<작성자 표현>은 ~할 때 쓰는 표현. 메모처럼 '~'는 <바른 표현>으로 씀"). For example "However는 앞 내용과 반대될 때 쓰는 표현. 메모의 '~는데'는 상황을 이어 주는 말이라 when으로 씀", "Finally는 오래 기다리던 일이 드디어 일어났을 때 쓰는 표현. 메모처럼 고민 끝에 '결국' 그렇게 됐다는 In the end로 씀".
 - Memo content the English left out: add it to the corrected English of that entry, and record it as a "memo" change with before "(영어 일기에 없음)" and the reason "메모에 있는 내용을 영어로 추가".
 - English content the memo never mentions: keep it (it is the author's diary), correct it normally, and put it in its own entry or in the nearest entry. Its memoText is "" and its translation starts with "(메모에 없음) ".
-- Carry the exact nuance of Korean endings and connectives: "~것 같다/~처럼 보였다" is a guess (seemed / looked like), not a fact; "~는데" usually just sets the scene before what happened next (use "when", "and" or a new clause, not automatically "but"); "~게 됐다" is how things turned out; "~려고 했다" is an intention, not a finished action; "결국" is "in the end"; "물론" is "of course". Never strengthen or add anything.
-- Do not correct the memo itself as a writing exercise: the memo is only for understanding meaning. memoText always stays the memo sentence copied exactly; only translation (the flow) is the smoothed Korean.
+- Carry the exact nuance of Korean endings and connectives: "~것 같다/~처럼 보였다" is a guess (seemed / looked like), not a fact; "~할 시간이 되다" is "it was time to ~" (not "running out of time"); "~해서/~되어" links cause or time in order ("so" / "when"); "~하고 있었는데" is "I was ~ing when ~"; "~는데" usually just sets the scene before what happened next (use "when", "and" or a new clause, not automatically "but"); "~게 됐다" is how things turned out; "~려고 했다" is an intention, not a finished action; "결국" is "in the end"; "물론" is "of course". Never strengthen or add anything.
+- Do not correct the memo itself as a writing exercise: the memo is only for understanding meaning. memoText and translation always stay the memo sentence copied exactly.
 - The examples in these instructions only illustrate the rules; never copy their content into a correction.`;
 
 // ③ 영어 일기에 섞인 한국어 처리
@@ -85,7 +85,7 @@ For every review, always set alternative to a more native-sounding way to say th
 Even when the diary is already correct, check every sentence for phrasing a native speaker would say differently (word choice, collocation, articles, literal translation from Korean) and add those as "natural" changes; only leave a sentence unchanged when a native speaker would really write it that way.
 Catch every fix, and list each one as its own change instead of one big before/after for the whole sentence:
 - "grammar": every real error, even small ones: tense and tense consistency (diary narration is past), subject-verb agreement, missing or wrong prepositions ("go the class" -> "go to class"), articles, missing subjects or verbs, verb patterns ("look like to go" -> "looked like he was going"), comma splices and run-ons ("It's my guess, It was ~"), capitalization at the start of a sentence, word order.
-- "natural": grammatically possible but not what natives say: literal translations from Korean, textbook or stiff wording, wrong connectives ("However" for "~는데", "Finally" for "결국" -> "In the end"), unnatural collocations. Start the reason with what natives usually say, for example "원어민은 보통 '~'라고 말함: ~".
+- "natural": grammatically possible but not what natives say: literal translations from Korean, textbook or stiff wording, wrong connectives ("However" for "~는데", "Finally" for "결국" -> "In the end"), unnatural collocations. Start the reason with what natives usually say, for example "원어민은 보통 '~'라고 말함: ~". When the author used a real English expression in the wrong situation, also say what situation that expression is for (for example "Long time no see는 직접 만났을 때 하는 인사. 전화·문자로 오랜만에 연락했을 땐 It's been a while").
 Keep before and after short (just the phrase that changed, with a word or two of context) so each change is easy to study.
 For every review, also return grammarNotes: 1 to ${MAX_SENTENCE_GRAMMAR} key grammar or expression patterns from this corrected sentence that are worth learning. Give at least one for every sentence, including sentences that needed no correction: then explain the most useful structure the sentence uses (tense, a verb pattern, a connective, a collocation or a set phrase). Give two or three when the sentence contains more than one useful pattern or had several important changes. Put the pattern behind the most important change first. For example, if "who was my student" became "who used to be my student", give pattern "used to + 동사원형", meaning "예전에는 ~하곤 했다 / (과거에) ~였다", explanation "현재는 그렇지 않고 과거에 그러했음을 나타낼 때 씁니다.", example as the full corrected sentence quoted exactly, and translation as a natural Korean translation of that example. Write pattern as the English structure with Korean placeholders (동사원형, 명사, ~ing 등), meaning as a short Korean gloss (use " / " between senses), and explanation as one or two short practical Korean sentences about when to use it. Never make a note only about spelling, capitalization or punctuation, and do not give the same pattern twice in one sentence. Only a very short fragment with no structure at all (such as "Wow!") may have an empty array.
 Also return grammarPoints: the most useful grammar or expression patterns that actually appear in the corrected diary, as a review list for the whole day. Give about one per sentence, at least 5 when the diary has 5 or more sentences, and at most ${MAX_GRAMMAR}. Include the patterns from grammarNotes that matter most, plus any other useful structures in the diary. For each, give pattern (English structure with Korean placeholders if useful), meaning (Korean), explanation (Korean, practical usage and why), and example (a quotation from the corrected diary). For example, if the diary uses "I'm about to leave", pattern may be "be about to + 동사원형", meaning "막 ~하려는 참이다". Do not introduce unrelated patterns. For grammarPoints add Korean translation and Hangul pronunciationKo of the example.
@@ -103,7 +103,7 @@ Do not invent anything that is in neither the memo nor the English diary, and do
 Return correctedDiary as the complete revised diary, not a list or Markdown.
 Return originalSentences and correctedSentences as matching nonempty arrays in reading order.
 Each original entry must quote the original English exactly; use one matching corrected entry per original entry. When a memo is given, group adjacent English sentences so that each entry matches one memo sentence (see the style rules). Include unchanged sentences. Preserve original entries verbatim even when containing Korean. The corrected entries must cover the complete correctedDiary without omitting text.
-Return reviews aligned exactly with originalSentences. memoText is the memo sentence this entry expresses, copied character for character from the memo (do not rephrase, shorten or fix it); use "" when there is no memo or this entry has no memo counterpart. translation is the Korean meaning of the corrected English: with a memo, it is the entry's flow, the memo sentence written as smooth natural Korean after reading it together with the English (see the memo rules); when the memo sentence is already natural and clear, it may be the memo sentence itself. Without a memo, a plain Korean translation. changes is an array of specific before/after phrases and Korean reasons explaining nuance, grammar or naturalness; use empty changes for unchanged text.
+Return reviews aligned exactly with originalSentences. memoText is the memo sentence this entry expresses, copied character for character from the memo (do not rephrase, shorten or fix it); use "" when there is no memo or this entry has no memo counterpart. translation is the Korean meaning of the corrected English: with a memo, it must be the memo sentence itself (same as memoText). Without a memo, a plain Korean translation. changes is an array of specific before/after phrases and Korean reasons explaining nuance, grammar or naturalness; use empty changes for unchanged text.
 Return only the requested JSON object. No markdown fences.`;
 
 const instruction = ['You are an English diary tutor for a Korean learner.', FORMAT_RULES, STYLE_RULES, NAMES_AND_NUMBERS_RULES, MEMO_RULES, KOREAN_IN_DIARY_RULES, EXPLANATION_RULES].join('\n\n');
@@ -119,6 +119,60 @@ function validate(out: any, original: string) {
     normalize(o.join(' ')) === normalize(original) &&
     normalize(c.join(' ')) === normalize(out.correctedDiary) &&
     Array.isArray(out.reviews) && out.reviews.length === c.length && out.reviews.every((r:any)=>r && isText(r.translation) && Array.isArray(r.changes) && r.changes.length<=30 && r.changes.every((x:any)=>x && ['before','after','reason'].every(f=>isText(x[f]))) && (r.grammarNotes===undefined || Array.isArray(r.grammarNotes)) ) && Array.isArray(out.vocabulary) && out.vocabulary.length<=MAX_VOCAB && out.vocabulary.every((w:any)=>w && ['word','pronunciationKo','meaning'].every(f=>isText(w[f]))) && Array.isArray(g);
+}
+
+// ---------------------------------------------------------------------
+// 🔁 자동 재시도 · 예비 모델
+//   - 503(서버 바쁨)·500·504·시간 초과·네트워크 오류: 바로 다음 모델 (바쁜 상태는 보통 수십 분~1시간 가므로 같은 모델을 기다리지 않음)
+//   - 형식 오류(INVALID_AI_RESULT)·답이 중간에 끊김: 잠깐 쉬고 같은 모델로 한 번 더 → 그래도 안 되면 다음 모델
+//   - 429(이 모델 무료 한도 초과)·404(없는 모델)·400(이 모델이 요청을 못 받음): 바로 다음 모델
+//   - 401/403(API 키 권한 문제): 바로 중단
+//   예비 모델은 Supabase Secrets의 GEMINI_FALLBACK_MODELS(쉼표로 구분)로 바꿀 수 있고, 없으면 아래 기본값을 씁니다.
+// ---------------------------------------------------------------------
+const DEFAULT_FALLBACK_MODELS = ['gemini-3.1-flash-lite', 'gemini-2.5-flash', 'gemini-3.5-flash'];
+const TRIES_PER_MODEL = 2;        // 모델 하나당 시도 횟수
+const RETRY_WAIT_MS = 1500;       // 형식 오류 뒤 같은 모델로 다시 시도하기 전 쉬는 시간
+const CALL_TIMEOUT_MS = 55000;    // AI 한 번 기다리는 최대 시간
+const TOTAL_BUDGET_MS = 135000;   // 전체 최대 시간 (Supabase 함수 제한 150초보다 짧게)
+
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+function fallbackModels(): string[] {
+  const env = Deno.env.get('GEMINI_FALLBACK_MODELS');
+  const list = env !== undefined ? env.split(',') : DEFAULT_FALLBACK_MODELS;
+  return list.map(s => s.trim().replace(/^models\//, '')).filter(Boolean);
+}
+type CallResult = { ok: true; out: any } | { ok: false; kind: 'busy' | 'skip' | 'fatal' | 'invalid' | 'incomplete'; status: number; providerError: string };
+async function callGemini(model: string, key: string, original: string, memo: string, timeoutMs: number): Promise<CallResult> {
+  let res: Response;
+  try {
+    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      signal: AbortSignal.timeout(timeoutMs),
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: instruction }] },
+        contents: [{ parts: [{ text: JSON.stringify({ original, memo }) }] }],
+        generationConfig: { responseMimeType: 'application/json', responseSchema, maxOutputTokens: 32768 },
+      }),
+    });
+  } catch (e) {
+    return { ok: false, kind: 'busy', status: 504, providerError: e instanceof Error ? e.name : 'NETWORK' };
+  }
+  if (!res.ok) {
+    const detail = await res.json().catch(() => null);
+    const providerError = detail?.error?.status ?? 'UNKNOWN';
+    const s = res.status;
+    const kind = s === 429 || s === 404 || s === 400 ? 'skip' : (s === 401 || s === 403) ? 'fatal' : 'busy';
+    return { ok: false, kind, status: s, providerError };
+  }
+  const result = await res.json().catch(() => null);
+  const candidate = result?.candidates?.[0];
+  if (candidate?.finishReason !== 'STOP') return { ok: false, kind: 'incomplete', status: 502, providerError: candidate?.finishReason ?? 'NO_CANDIDATE' };
+  let out: any;
+  try { out = JSON.parse((candidate.content?.parts ?? []).filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text || '').join('')); }
+  catch { return { ok: false, kind: 'invalid', status: 502, providerError: 'BAD_JSON' }; }
+  if (!validate(out, original)) return { ok: false, kind: 'invalid', status: 502, providerError: 'INVALID_AI_RESULT' };
+  return { ok: true, out };
 }
 
 Deno.serve(async (req) => {
@@ -155,33 +209,32 @@ Deno.serve(async (req) => {
     const memo = input?.memo ?? '';
     if(typeof memo !== 'string' || memo.length > 20000) return reply({error:'Invalid memo'},400);
     if (typeof original !== 'string' || !original.trim() || original.length > 6000) return reply({ error: 'Invalid input' }, 400);
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      signal: AbortSignal.timeout(60000),
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: instruction }] },
-        contents: [{ parts: [{ text: JSON.stringify({original,memo}) }] }],
-        generationConfig: { responseMimeType: 'application/json', responseSchema, maxOutputTokens: 32768 },
-      }),
-    });
-    if (!res.ok) {
-      const detail = await res.json().catch(() => null);
-      const diagnostic = { model, provider_http_status: res.status, provider_error: detail?.error?.status ?? 'UNKNOWN' };
-      console.error('GEMINI_API_ERROR', JSON.stringify(diagnostic));
-      return reply({ error: 'AI provider error', ...diagnostic }, res.status === 429 ? 429 : 502);
+    // 모델 순서: GEMINI_MODEL → 예비 모델들 (같은 이름은 한 번만)
+    const models = [...new Set([model, ...fallbackModels()])];
+    const deadline = Date.now() + TOTAL_BUDGET_MS;
+    let out: any = null, used = '', tried: string[] = [], busyCount = 0, last: any = { error: 'AI provider error', provider_error: 'UNKNOWN' }, lastStatus = 502;
+    outer: for (const m of models) {
+      for (let attempt = 1; attempt <= TRIES_PER_MODEL; attempt++) {
+        const left = deadline - Date.now();
+        if (left < 8000) break outer; // 남은 시간이 너무 짧으면 그만 (함수 시간 제한 보호)
+        if (!tried.includes(m)) tried.push(m);
+        const r = await callGemini(m, key, original, memo, Math.min(CALL_TIMEOUT_MS, left));
+        if (r.ok) { out = r.out; used = m; break outer; }
+        console.error('GEMINI_TRY_FAILED', JSON.stringify({ model: m, attempt, kind: r.kind, status: r.status, provider_error: r.providerError }));
+        last = { error: r.kind === 'invalid' ? 'Invalid AI result' : r.kind === 'incomplete' ? 'Incomplete AI result' : 'AI provider error', model: m, provider_http_status: r.status, provider_error: r.providerError };
+        lastStatus = r.status === 429 ? 429 : 502;
+        if (r.kind === 'busy') busyCount++;
+        if (r.kind === 'fatal') return reply(last, 502);          // API 키 문제 등: 다른 모델로 바꿔도 소용없음
+        if (r.kind === 'skip' || r.kind === 'busy') continue outer; // 서버 바쁨 / 한도 초과 / 없는 모델: 기다리지 않고 바로 다음 모델
+        if (attempt < TRIES_PER_MODEL) await sleep(RETRY_WAIT_MS * attempt); // 잠깐 쉬고 같은 모델로 한 번 더
+      }
     }
-    const result = await res.json();
-    const candidate = result.candidates?.[0];
-    if (candidate?.finishReason !== 'STOP') {
-      console.error('INCOMPLETE_AI_RESULT', candidate?.finishReason ?? 'NO_CANDIDATE');
-      return reply({ error: 'Incomplete AI result' }, 502);
+    if (!out) {
+      // 모든 모델 실패: 어떤 모델을 시도했는지 화면에 보여 주기 위해 함께 돌려줌
+      const allBusy = busyCount > 0 && busyCount === tried.length;
+      return reply({ ...last, tried, all_busy: allBusy }, lastStatus);
     }
-    const out = JSON.parse(candidate.content.parts.filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text || '').join(''));
-    if (!validate(out, original)) {
-      console.error('INVALID_AI_RESULT');
-      return reply({ error: 'Invalid AI result' }, 502);
-    }
+    if (used !== model) console.warn('USED_FALLBACK_MODEL', used);
     // 메모 문장 확인: memoText가 실제 메모에 없는 글(AI가 바꿔 쓴 글)이면 비워서 화면에 잘못 보이지 않게 함
     const memoFlat = normalize(memo);
     for (const r of out.reviews) {
