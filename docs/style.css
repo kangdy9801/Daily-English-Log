@@ -206,3 +206,7 @@
 /* Memo-first review */
 .type-badge.memo{background:#efe6fa;color:#6a3fa0}
 .memo-tag{display:inline-block;vertical-align:2px;margin-right:2px;font-size:11px;font-weight:600;color:#6a3fa0;background:#efe6fa;border-radius:999px;padding:1px 8px}
+
+/* 문장별 첨삭: 한국어 메모의 맞춤법·띄어쓰기 한 줄 */
+.review .memo-spell{margin:-4px 0 10px;font-size:14px;color:#5b4a73}
+.memo-spell-tag{display:inline-block;vertical-align:1px;margin-right:4px;font-size:11px;font-weight:600;color:#6a3fa0;background:#efe6fa;border-radius:999px;padding:1px 8px}
